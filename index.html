@@ -295,16 +295,14 @@
 </header>
 
 <div class="container">
-  <!-- API 設定列 -->
+<!-- API 狀態列（已內建預設網址，僅保留重新同步按鈕） -->
   <div class="card">
-    <div class="api-bar">
-      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycbzOsad7743PRFxnXDxvEpTfSTuGdrfizfhWtaqSePMxb4jxulrV0-nQFce2T9jO8Hcs/exec" />
-      <button class="btn-primary" onclick="saveAndSync()">儲存並同步</button>
-      <button class="btn-secondary" onclick="syncFromGoogleSheet()">重新同步</button>
-      <span id="connStatus" class="status-pill">離線示範模式</span>
-    </div>
-    <div class="helper-text">
-      安全性提醒：<strong>Gemini API Key 請藏在 Google Apps Script「專案設定 → 指令碼屬性」中（名稱 <code>GEMINI_API_KEY</code>）</strong>，前端網頁不需輸入也不會暴露金鑰。
+    <div class="api-bar" style="justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button class="btn-secondary" onclick="syncFromGoogleSheet()">重新同步</button>
+        <span id="connStatus" class="status-pill">連線準備中…</span>
+      </div>
+      <span class="helper-text" style="margin-top: 0;">已內建 Google 試算表同步</span>
     </div>
     <div id="globalError" class="error-box"></div>
   </div>
@@ -436,10 +434,10 @@
 
   let inventory = [...DEFAULT_DATA];
   let servings = 2;
-  let apiUrl = localStorage.getItem('fridge_gas_api_url') || '';
+  // 直接預設你的 Google Apps Script /exec 網址
+  let apiUrl = 'https://script.google.com/macros/s/AKfycbzOsad7743PRFxnXDxvEpTfSTuGdrfizfhWtaqSePMxb4jxulrV0-nQFce2T9jO8Hcs/exec';
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('apiUrlInput').value = apiUrl;
     const todayStr = toDateStr(new Date());
     document.getElementById('newPurchase').value = todayStr;
     document.getElementById('newExpire').value = addDaysStr(todayStr, 4);
@@ -448,11 +446,11 @@
     generateRecipesOffline();
     generateWeeklyOffline();
 
+    // 網頁一打開就自動向 Google 試算表同步
     if (apiUrl) {
       syncFromGoogleSheet();
     }
   });
-
   function showError(msg) {
     const box = document.getElementById('globalError');
     if (!msg) { box.style.display = 'none'; box.textContent = ''; return; }
