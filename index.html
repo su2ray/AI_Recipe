@@ -14,6 +14,7 @@
       --border: #d9e2dd;
       --primary: #2d6a4f;
       --primary-hover: #1b4332;
+      --accent: #e07a5f;
       --red: #c92a2a;
       --red-bg: #fff5f5;
       --yellow: #b07d00;
@@ -23,40 +24,32 @@
       --shadow: 0 4px 16px rgba(24, 48, 37, 0.06);
       --radius: 14px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 48px;
+      padding-bottom: 60px;
     }
-
     header {
       background: var(--primary);
       color: #fff;
-      padding: 20px 16px;
+      padding: 18px 16px;
       box-shadow: var(--shadow);
     }
     .header-inner {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
-    header h1 { font-size: 1.35rem; font-weight: 700; }
-    header p { font-size: 0.85rem; opacity: 0.9; }
-
-    .container {
-      max-width: 980px;
-      margin: 18px auto 0;
-      padding: 0 16px;
-    }
-
+    header h1 { font-size: 1.3rem; font-weight: 700; }
+    header p { font-size: 0.84rem; opacity: 0.9; }
+    .container { max-width: 1020px; margin: 16px auto 0; padding: 0 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -65,20 +58,7 @@
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
-
-    .api-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .api-bar input {
-      flex: 1 1 280px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
+    .api-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .status-pill {
       font-size: 0.78rem;
       padding: 4px 10px;
@@ -93,94 +73,57 @@
     button {
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
+      padding: 9px 14px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, transform 0.05s;
+      transition: background 0.15s;
     }
-    button:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: #e2ebe6; }
     .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid #ffc9c9; }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 999px;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
+
+    input, select, textarea {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { width: 100%; resize: vertical; min-height: 78px; }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
-    }
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .stat-label { font-size: 0.8rem; color: var(--muted); }
-    .stat-value { font-size: 1.4rem; font-weight: 700; }
-    .stat-value.red { color: var(--red); }
-    .stat-value.yellow { color: var(--yellow); }
-    .stat-value.green { color: var(--green); }
-
-    .servings-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 2px;
-    }
-    .servings-ctrl button { width: 30px; height: 30px; padding: 0; border-radius: 8px; }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
       margin-bottom: 14px;
     }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .filters select, .form-grid input, .form-grid select, .ai-bar input, .ai-bar select {
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
-      background: #fff;
-    }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+    .stat-value { font-size: 1.4rem; font-weight: 700; display: block; margin-top: 2px; }
+    .stat-value.red { color: var(--red); }
+    .stat-value.yellow { color: var(--yellow); }
 
-    .inventory-grid {
+    .inventory-grid, .recipe-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 12px;
     }
     .item-card {
@@ -195,10 +138,8 @@
     }
     .item-card.red { border-left-color: var(--red); background: #fffdfd; }
     .item-card.yellow { border-left-color: var(--yellow); background: #fffef7; }
-    .item-header { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
-    .item-name { font-size: 1.05rem; font-weight: 700; }
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
@@ -207,39 +148,8 @@
     .badge.red { background: var(--red-bg); color: var(--red); }
     .badge.yellow { background: var(--yellow-bg); color: var(--yellow); }
     .badge.green { background: var(--green-bg); color: var(--green); }
-    .badge.cat { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+    .badge.cat { background: var(--surface-2); color: var(--muted); }
 
-    .item-meta { font-size: 0.82rem; color: var(--muted); }
-    .portion-tip {
-      background: var(--surface-2);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
-      color: var(--text);
-    }
-    .item-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .ai-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .ai-bar input { flex: 1 1 200px; }
-
-    .recipe-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-    }
     .recipe-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -247,39 +157,46 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .recipe-card h3 { color: var(--primary); font-size: 1.05rem; }
-    .recipe-card ul, .recipe-card ol { padding-left: 18px; font-size: 0.88rem; }
-    .recipe-card li { margin-bottom: 4px; }
+    .recipe-card ul, .recipe-card ol { padding-left: 18px; font-size: 0.86rem; }
+    .shop-box {
+      background: var(--yellow-bg);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      color: #6b4e00;
+    }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 8px;
-      text-align: left;
-      vertical-align: top;
-    }
-    th { background: var(--surface-2); color: var(--text); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: middle; }
+    th { background: var(--surface-2); font-weight: 700; }
     .table-wrap { overflow-x: auto; }
+    .week-row { cursor: pointer; transition: background 0.12s; }
+    .week-row:hover { background: #f2f7f4; }
 
-    .helper-text { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
-    .loading { color: var(--primary); font-weight: 600; font-size: 0.9rem; margin: 10px 0; }
-    .error-box {
-      background: var(--red-bg);
-      color: var(--red);
-      border: 1px solid #ffc9c9;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      margin-top: 10px;
-      display: none;
+    .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .form-row > input[type="text"], .form-row > input[type="url"] { flex: 1 1 220px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 28, 22, 0.45);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
     }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: var(--radius); padding: 20px;
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 12px 36px rgba(0,0,0,0.2);
+    }
+    .error-box {
+      background: var(--red-bg); color: var(--red); border: 1px solid #ffc9c9;
+      border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; margin-top: 10px; display: none;
+    }
+    .loading { color: var(--primary); font-weight: 600; font-size: 0.88rem; margin: 8px 0; }
     .hidden { display: none; }
+    .helper { font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -288,132 +205,90 @@
   <div class="header-inner">
     <div>
       <h1>智慧冰箱食譜管家</h1>
-      <p>透過單一 Google Apps Script 安全代理，同步試算表庫存與呼叫 Gemini AI 菜單</p>
+      <p>庫存追蹤 × 食譜庫 × 可編輯一週菜單 × IG 食譜解析採買</p>
     </div>
-    <button class="btn-secondary" onclick="toggleAddForm()">＋ 新增食材</button>
+    <button class="btn-secondary" onclick="document.getElementById('addFormCard').classList.toggle('hidden')">＋ 新增食材</button>
   </div>
 </header>
 
 <div class="container">
-<!-- API 狀態列（已內建預設網址，僅保留重新同步按鈕） -->
+  <!-- 精簡狀態列（已預設網址，只留重新同步按鈕） -->
   <div class="card">
-    <div class="api-bar" style="justify-content: space-between;">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <button class="btn-secondary" onclick="syncFromGoogleSheet()">重新同步</button>
+    <div class="api-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="syncAll()">重新同步</button>
         <span id="connStatus" class="status-pill">連線準備中…</span>
       </div>
-      <span class="helper-text" style="margin-top: 0;">已內建 Google 試算表同步</span>
+      <span class="helper">已內建 Google 試算表同步（庫存 / 食譜庫 / 一週菜單）</span>
     </div>
     <div id="globalError" class="error-box"></div>
   </div>
 
   <!-- 新增食材表單 -->
   <div id="addFormCard" class="card hidden">
-    <h3 style="margin-bottom: 6px; font-size: 1rem;">新增食材到庫存</h3>
-    <div class="form-grid">
-      <input id="newName" type="text" placeholder="品項名稱（例如：青江菜）" />
-      <select id="newCat">
-        <option value="菜">菜</option>
-        <option value="肉">肉</option>
-        <option value="海鮮">海鮮</option>
-        <option value="主料">主料</option>
-        <option value="其他">其他</option>
-      </select>
-      <input id="newPurchase" type="date" title="購入日期" />
-      <input id="newExpire" type="date" title="保存期限" />
+    <h3 style="margin-bottom:8px;font-size:1rem;">新增食材到冰箱</h3>
+    <div class="form-row">
+      <input id="newName" type="text" placeholder="品項名稱" />
+      <select id="newCat"><option value="菜">菜</option><option value="肉">肉</option><option value="海鮮">海鮮</option><option value="主料">主料</option><option value="其他">其他</option></select>
+      <input id="newPurchase" type="date" />
+      <input id="newExpire" type="date" />
       <input id="newNote" type="text" placeholder="備註（選填）" />
-    </div>
-    <div style="margin-top: 12px; display: flex; gap: 8px;">
-      <button class="btn-primary" onclick="addIngredient()">加入庫存</button>
-      <button class="btn-secondary" onclick="toggleAddForm()">取消</button>
+      <button class="btn-primary" onclick="addIngredient()">加入</button>
     </div>
   </div>
 
-  <!-- 分頁切換 -->
+  <!-- 四大分頁 -->
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('inventoryTab', this)">庫存與每日分量</button>
-    <button class="tab-btn" onclick="switchTab('recipeTab', this)">今日食譜建議</button>
-    <button class="tab-btn" onclick="switchTab('weeklyTab', this)">本週菜單規劃</button>
+    <button class="tab-btn active" onclick="switchTab('inventoryTab', this)">1. 冰箱庫存</button>
+    <button class="tab-btn" onclick="switchTab('recipeTab', this)">2. 食譜庫與 AI 生成</button>
+    <button class="tab-btn" onclick="switchTab('weeklyTab', this)">3. 一週菜單（可編輯）</button>
+    <button class="tab-btn" onclick="switchTab('igTab', this)">4. IG 食譜解析</button>
   </div>
 
-  <!-- 分頁 1：庫存與每日分量 -->
+  <!-- 分頁 1：庫存 -->
   <section id="inventoryTab" class="tab-panel active">
     <div class="stats-grid">
+      <div class="stat-box"><span class="stat-label">在庫總項數</span><span id="statTotal" class="stat-value">0</span></div>
+      <div class="stat-box"><span class="stat-label">紅燈即期 (≤2天)</span><span id="statRed" class="stat-value red">0</span></div>
+      <div class="stat-box"><span class="stat-label">黃燈提醒 (3–5天)</span><span id="statYellow" class="stat-value yellow">0</span></div>
       <div class="stat-box">
-        <span class="stat-label">在庫總項數</span>
-        <span id="statTotal" class="stat-value">0</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-label">紅燈即期 (≤ 2 天)</span>
-        <span id="statRed" class="stat-value red">0</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-label">黃燈提醒 (3–5 天)</span>
-        <span id="statYellow" class="stat-value yellow">0</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-label">用餐人數（連動分量）</span>
-        <div class="servings-ctrl">
-          <button class="btn-secondary" onclick="changeServings(-1)">-</button>
-          <strong id="servingsVal" style="font-size: 1.25rem;">2</strong>
-          <button class="btn-secondary" onclick="changeServings(1)">+</button>
+        <span class="stat-label">用餐人數</span>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+          <button class="btn-secondary btn-sm" onclick="changeServings(-1)">-</button>
+          <strong id="servingsVal" style="font-size:1.25rem;">2</strong>
+          <button class="btn-secondary btn-sm" onclick="changeServings(1)">+</button>
         </div>
       </div>
     </div>
-
-    <div class="controls-row">
-      <div class="filters">
-        <select id="filterCat" onchange="renderInventory()">
-          <option value="all">全部分類</option>
-          <option value="菜">菜</option>
-          <option value="肉">肉</option>
-          <option value="海鮮">海鮮</option>
-          <option value="主料">主料</option>
-          <option value="其他">其他</option>
-        </select>
-        <select id="filterLevel" onchange="renderInventory()">
-          <option value="all">全部燈號</option>
-          <option value="red">紅燈即期 (≤ 2 天)</option>
-          <option value="yellow">黃燈提醒 (3–5 天)</option>
-          <option value="green">綠燈安全 (> 5 天)</option>
-        </select>
-      </div>
-      <button class="btn-secondary btn-sm" onclick="resetDemoData()">重置示範資料</button>
-    </div>
-
     <div id="inventoryGrid" class="inventory-grid"></div>
   </section>
 
-  <!-- 分頁 2：今日食譜建議 -->
+  <!-- 分頁 2：食譜庫與 AI 生成 -->
   <section id="recipeTab" class="tab-panel">
     <div class="card">
-      <div class="ai-bar">
+      <div class="form-row">
         <input id="prefInput" type="text" placeholder="飲食偏好 / 忌口（例：高蛋白、不吃辣、20 分鐘內）" />
-        <button class="btn-primary" onclick="generateRecipesAI()">AI 動態生成食譜</button>
-        <button class="btn-secondary" onclick="generateRecipesOffline()">離線智慧產生</button>
+        <button class="btn-primary" onclick="generateRecipesAI()">AI 生成並存入食譜庫</button>
+        <button class="btn-secondary" onclick="openRecipeModal(null)">＋ 手動新增食譜</button>
       </div>
       <div id="recipeStatus" class="loading hidden"></div>
+      <div class="helper">點擊任一食譜卡片的「編輯 / AI 調整」，可修改內容並讓 AI 協助調整菜單與產生採買清單。</div>
     </div>
     <div id="recipeGrid" class="recipe-grid"></div>
   </section>
 
-  <!-- 分頁 3：本週菜單規劃 -->
+  <!-- 分頁 3：一週菜單 -->
   <section id="weeklyTab" class="tab-panel">
     <div class="card">
-      <div class="ai-bar">
-        <input id="weeklyPrefInput" type="text" placeholder="本週排程偏好（例：週四跨年外食、晚餐簡單煮）" />
-        <button class="btn-primary" onclick="generateWeeklyAI()">AI 智慧排定一週菜單</button>
-        <button class="btn-secondary" onclick="generateWeeklyOffline()">離線產生本週菜單</button>
-      </div>
-      <div id="weeklyStatus" class="loading hidden"></div>
+      <div class="helper" style="margin-bottom:10px;">點擊任意一天即可開啟編輯視窗，可直接從「食譜庫」挑選套用，或自由編輯當天菜色與查看完整步驟／採買建議。</div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width: 110px;">日期</th>
-              <th style="width: 220px;">建議晚餐料理</th>
-              <th style="width: 200px;">消耗庫存</th>
-              <th>備註 / 搭配建議</th>
+              <th style="width:120px;">日期</th>
+              <th style="width:240px;">菜名</th>
+              <th>備註 / 採買提醒</th>
+              <th style="width:90px;">操作</th>
             </tr>
           </thead>
           <tbody id="weeklyTableBody"></tbody>
@@ -421,380 +296,409 @@
       </div>
     </div>
   </section>
+
+  <!-- 分頁 4：IG 食譜解析 -->
+  <section id="igTab" class="tab-panel">
+    <div class="card">
+      <h3 style="margin-bottom:8px;">分析 Instagram 食譜連結</h3>
+      <div class="field">
+        <label>IG 貼文 / Reels 連結</label>
+        <input id="igUrlInput" type="url" style="width:100%;" placeholder="https://www.instagram.com/reel/..." />
+      </div>
+      <div class="field">
+        <label>貼文文案 / 食材補充（選填，因 IG 常阻擋自動抓取內文，貼上文案會更準確）</label>
+        <textarea id="igTextInput" placeholder="直接複製 IG 貼文的文字內容貼在這裡..."></textarea>
+      </div>
+      <div class="form-row">
+        <button class="btn-primary" onclick="parseIGRecipe()">AI 解析食譜與採買清單</button>
+      </div>
+      <div id="igStatus" class="loading hidden"></div>
+    </div>
+
+    <div id="igResultCard" class="card hidden">
+      <h3 id="igResTitle" style="color:var(--primary);margin-bottom:8px;"></h3>
+      <div class="field"><label>整理後食材</label><ul id="igResIng" style="padding-left:18px;font-size:0.88rem;"></ul></div>
+      <div class="field"><label>料理步驟</label><ol id="igResSteps" style="padding-left:18px;font-size:0.88rem;"></ol></div>
+      <div class="shop-box" style="margin-bottom:12px;">
+        <strong>對照冰箱後，建議再採購：</strong>
+        <div id="igResShop" style="margin-top:4px;"></div>
+      </div>
+      <div class="form-row">
+        <label style="font-size:0.86rem;font-weight:700;">加入一週菜單日期：</label>
+        <select id="igTargetDate"></select>
+        <button class="btn-accent" onclick="saveIGToWeekly()">存入食譜庫並加入菜單</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 食譜編輯 / AI 調整 Modal -->
+<div id="recipeModal" class="modal-backdrop">
+  <div class="modal">
+    <h3 id="modalTitle" style="margin-bottom:12px;color:var(--primary);">編輯食譜</h3>
+    <input type="hidden" id="editRecipeId" />
+    <input type="hidden" id="editWeeklyDate" />
+    <div id="pickFromLibraryWrap" class="field hidden">
+      <label>從食譜庫快速帶入</label>
+      <select id="pickRecipeSelect" style="width:100%;" onchange="applyPickedRecipe()">
+        <option value="">— 選擇已存食譜 —</option>
+      </select>
+    </div>
+    <div class="field"><label>菜名</label><input id="editTitle" type="text" style="width:100%;" /></div>
+    <div class="field"><label>使用食材（每行一項）</label><textarea id="editIng"></textarea></div>
+    <div class="field"><label>料理步驟（每行一步）</label><textarea id="editSteps"></textarea></div>
+    <div class="field"><label>需要再採購（每行一項）</label><textarea id="editShop" style="min-height:60px;"></textarea></div>
+    <div class="field">
+      <label>給 AI 的調整需求（選填）</label>
+      <input id="editAdjustNote" type="text" style="width:100%;" placeholder="例：不吃蔥改用洋蔥、幫我確認還缺什麼食材" />
+    </div>
+    <div id="modalLoading" class="loading hidden">AI 調整中…</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px;">
+      <button class="btn-accent" onclick="aiAdjustCurrentRecipe()">AI 協助調整與算採買</button>
+      <button class="btn-primary" onclick="saveModalData()">儲存</button>
+      <button class="btn-secondary" onclick="closeModal()">關閉</button>
+    </div>
+  </div>
 </div>
 
 <script>
-  const DEFAULT_DATA = [
-    { id: 2, name: '鴻禧菇', category: '菜', purchaseDate: '2026-12-27', expireDate: '2026-12-31', status: '有庫存', note: '3 天後到期' },
-    { id: 3, name: '茼蒿', category: '菜', purchaseDate: '2026-12-26', expireDate: '2026-12-31', status: '有庫存', note: '3 天後到期' },
-    { id: 4, name: '豬肉', category: '肉', purchaseDate: '2026-12-27', expireDate: '2026-12-31', status: '有庫存', note: '3 天後到期' },
-    { id: 5, name: '雞蛋', category: '主料', purchaseDate: '2026-12-27', expireDate: '2027-01-04', status: '有庫存', note: '' },
-    { id: 6, name: '冷凍鱸魚', category: '海鮮', purchaseDate: '2026-12-26', expireDate: '2027-01-27', status: '有庫存', note: '' }
-  ];
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzOsad7743PRFxnXDxvEpTfSTuGdrfizfhWtaqSePMxb4jxulrV0-nQFce2T9jO8Hcs/exec';
 
-  let inventory = [...DEFAULT_DATA];
+  let inventory = [];
+  let recipes = [];
+  let weekly = [];
   let servings = 2;
-  // 直接預設你的 Google Apps Script /exec 網址
-  let apiUrl = 'https://script.google.com/macros/s/AKfycbzOsad7743PRFxnXDxvEpTfSTuGdrfizfhWtaqSePMxb4jxulrV0-nQFce2T9jO8Hcs/exec';
+  let lastIGRecipe = null;
+
+  const WEEK_DATES = getNext7Days();
+
+  function getNext7Days() {
+    const names = ['日','一','二','三','四','五','六'];
+    const out = [];
+    const base = new Date();
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(base);
+      d.setDate(base.getDate() + i);
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      out.push(`${mm}/${dd} (${names[d.getDay()]})`);
+    }
+    return out;
+  }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const todayStr = toDateStr(new Date());
+    const todayStr = new Date().toISOString().slice(0, 10);
     document.getElementById('newPurchase').value = todayStr;
-    document.getElementById('newExpire').value = addDaysStr(todayStr, 4);
+    const exp = new Date(); exp.setDate(exp.getDate() + 4);
+    document.getElementById('newExpire').value = exp.toISOString().slice(0, 10);
 
-    renderInventory();
-    generateRecipesOffline();
-    generateWeeklyOffline();
+    const sel = document.getElementById('igTargetDate');
+    sel.innerHTML = WEEK_DATES.map(d => `<option value="${d}">${d}</option>`).join('');
 
-    // 網頁一打開就自動向 Google 試算表同步
-    if (apiUrl) {
-      syncFromGoogleSheet();
-    }
+    syncAll();
   });
+
   function showError(msg) {
-    const box = document.getElementById('globalError');
-    if (!msg) { box.style.display = 'none'; box.textContent = ''; return; }
-    box.textContent = msg;
-    box.style.display = 'block';
+    const b = document.getElementById('globalError');
+    if (!msg) { b.style.display = 'none'; return; }
+    b.textContent = msg; b.style.display = 'block';
   }
-
-  function setConnStatus(text, type) {
-    const pill = document.getElementById('connStatus');
-    pill.textContent = text;
-    pill.className = 'status-pill ' + (type || '');
+  function setConn(text, type) {
+    const p = document.getElementById('connStatus');
+    p.textContent = text; p.className = 'status-pill ' + (type || '');
   }
-
-  function switchTab(panelId, btn) {
+  function switchTab(id, btn) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(panelId).classList.add('active');
+    document.getElementById(id).classList.add('active');
     btn.classList.add('active');
   }
-
-  function toggleAddForm() {
-    document.getElementById('addFormCard').classList.toggle('hidden');
-  }
-
-  function changeServings(delta) {
-    servings = Math.max(1, Math.min(8, servings + delta));
+  function changeServings(d) {
+    servings = Math.max(1, Math.min(8, servings + d));
     document.getElementById('servingsVal').textContent = servings;
     renderInventory();
   }
-
-  function toDateStr(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function daysLeft(exp) {
+    if (!exp) return 999;
+    const t = new Date(); t.setHours(0,0,0,0);
+    const e = new Date(String(exp).replace(/\//g,'-') + 'T00:00:00');
+    return Math.round((e - t) / 86400000);
   }
 
-  function addDaysStr(baseStr, days) {
-    const d = new Date(baseStr + 'T00:00:00');
-    d.setDate(d.getDate() + days);
-    return toDateStr(d);
+  async function apiPost(payload) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message || 'API 錯誤');
+    return json;
   }
 
-  function getDaysLeft(expireDate) {
-    if (!expireDate) return 999;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const exp = new Date(String(expireDate).replace(/\//g, '-') + 'T00:00:00');
-    return Math.round((exp - today) / (1000 * 60 * 60 * 24));
-  }
-
-  function getLevel(days) {
-    if (days <= 2) return { code: 'red', label: days < 0 ? `已過期 ${Math.abs(days)} 天` : days === 0 ? '今天到期' : `剩 ${days} 天` };
-    if (days <= 5) return { code: 'yellow', label: `剩 ${days} 天` };
-    return { code: 'green', label: `剩 ${days} 天` };
-  }
-
-  function getPortionTip(category, days) {
-    const perMeal = category === '肉' || category === '海鮮' ? servings * 150 + 'g'
-      : category === '菜' ? servings * 100 + 'g'
-      : category === '主料' ? servings * 1 + '–' + servings * 2 + ' 份'
-      : servings + ' 人份';
-    if (days <= 0) return `建議立即處理！單餐建議用量：${perMeal}`;
-    if (days <= 3) return `建議每日優先消耗約 1/${days}（單餐參考：${perMeal}）`;
-    return `保存期限充裕，單餐參考用量：${perMeal}`;
+  async function syncAll() {
+    showError('');
+    setConn('同步中…', '');
+    try {
+      const res = await fetch(API_URL, { method: 'GET', redirect: 'follow' });
+      const json = await res.json();
+      if (json.status !== 'success') throw new Error(json.message || '讀取失敗');
+      inventory = (json.inventory || []).filter(i => i.status === '有庫存');
+      recipes = json.recipes || [];
+      weekly = json.weekly || [];
+      setConn(`已連線（庫存 ${inventory.length} / 食譜 ${recipes.length}）`, 'ok');
+      renderInventory();
+      renderRecipes();
+      renderWeekly();
+    } catch (err) {
+      setConn('連線失敗', 'err');
+      showError('同步失敗：' + err.message);
+    }
   }
 
   function renderInventory() {
-    const catFilter = document.getElementById('filterCat').value;
-    const levelFilter = document.getElementById('filterLevel').value;
-
-    const sorted = [...inventory].map(item => {
-      const days = getDaysLeft(item.expireDate);
-      return { ...item, days, level: getLevel(days) };
-    }).sort((a, b) => a.days - b.days);
-
+    const sorted = [...inventory].map(i => ({ ...i, days: daysLeft(i.expireDate) })).sort((a,b) => a.days - b.days);
     document.getElementById('statTotal').textContent = sorted.length;
-    document.getElementById('statRed').textContent = sorted.filter(i => i.level.code === 'red').length;
-    document.getElementById('statYellow').textContent = sorted.filter(i => i.level.code === 'yellow').length;
+    document.getElementById('statRed').textContent = sorted.filter(i => i.days <= 2).length;
+    document.getElementById('statYellow').textContent = sorted.filter(i => i.days >= 3 && i.days <= 5).length;
 
-    const filtered = sorted.filter(i => {
-      if (catFilter !== 'all' && i.category !== catFilter) return false;
-      if (levelFilter !== 'all' && i.level.code !== levelFilter) return false;
-      return true;
-    });
-
-    const grid = document.getElementById('inventoryGrid');
-    if (filtered.length === 0) {
-      grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">目前沒有符合篩選條件的食材。</div>';
-      return;
-    }
-
-    grid.innerHTML = filtered.map(item => `
-      <div class="item-card ${item.level.code}">
-        <div class="item-header">
-          <div>
-            <div class="item-name">${escapeHtml(item.name)}</div>
-            <span class="badge cat">${escapeHtml(item.category)}</span>
-          </div>
-          <span class="badge ${item.level.code}">${item.level.label}</span>
+    const g = document.getElementById('inventoryGrid');
+    if (!sorted.length) { g.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;">目前沒有在庫食材。</div>'; return; }
+    g.innerHTML = sorted.map(i => {
+      const lv = i.days <= 2 ? 'red' : i.days <= 5 ? 'yellow' : 'green';
+      const lbl = i.days < 0 ? `已過期 ${Math.abs(i.days)} 天` : i.days === 0 ? '今天到期' : `剩 ${i.days} 天`;
+      return `<div class="item-card ${lv}">
+        <div style="display:flex;justify-content:space-between;align-items:start;">
+          <div><strong>${esc(i.name)}</strong> <span class="badge cat">${esc(i.category)}</span></div>
+          <span class="badge ${lv}">${lbl}</span>
         </div>
-        <div class="item-meta">
-          購入：${escapeHtml(item.purchaseDate || '-')} ｜ 到期：<strong>${escapeHtml(item.expireDate || '-')}</strong>
-          ${item.note ? `<br/>備註：${escapeHtml(item.note)}` : ''}
+        <div class="helper">到期：${esc(i.expireDate || '-')} ${i.note ? '｜' + esc(i.note) : ''}</div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn-danger btn-sm" onclick="markConsumed(${i.id})">標記已消耗</button>
         </div>
-        <div class="portion-tip">${getPortionTip(item.category, item.days)}</div>
-        <div class="item-actions">
-          <button class="btn-danger btn-sm" onclick="markAsConsumed(${item.id}, '${escapeHtml(item.name)}')">標記已消耗</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function escapeHtml(str) {
-    return String(str || '').replace(/[&<>"']/g, s => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[s]);
-  }
-
-  function saveAndSync() {
-    const val = document.getElementById('apiUrlInput').value.trim();
-    if (!val) {
-      apiUrl = '';
-      localStorage.removeItem('fridge_gas_api_url');
-      setConnStatus('離線示範模式', '');
-      showError('');
-      return;
-    }
-    apiUrl = val;
-    localStorage.setItem('fridge_gas_api_url', apiUrl);
-    syncFromGoogleSheet();
-  }
-
-  async function syncFromGoogleSheet() {
-    if (!apiUrl) {
-      showError('請先貼上 Google Apps Script 的 /exec 網址。');
-      return;
-    }
-    showError('');
-    setConnStatus('同步中…', '');
-    try {
-      const res = await fetch(apiUrl, { method: 'GET', redirect: 'follow' });
-      const text = await res.text();
-      let json;
-      try {
-        json = JSON.parse(text);
-      } catch (e) {
-        throw new Error('回傳內容不是 JSON。請確認 Apps Script「誰可以存取」已設為「所有人」，且工作表名稱正確。');
-      }
-      if (json.status !== 'success') throw new Error(json.message || 'API 回傳失敗');
-      inventory = (json.data || []).filter(item => item.status === '有庫存');
-      setConnStatus(`已連線（${inventory.length} 筆）`, 'ok');
-      renderInventory();
-    } catch (err) {
-      setConnStatus('連線失敗', 'err');
-      showError('Google 試算表 API 同步失敗：' + err.message);
-    }
+      </div>`;
+    }).join('');
   }
 
   async function addIngredient() {
     const name = document.getElementById('newName').value.trim();
-    const category = document.getElementById('newCat').value;
-    const purchaseDate = document.getElementById('newPurchase').value;
     const expireDate = document.getElementById('newExpire').value;
-    const note = document.getElementById('newNote').value.trim();
-    if (!name || !expireDate) { alert('請填寫品項名稱與保存期限'); return; }
-
-    const tempId = Date.now();
-    inventory.push({ id: tempId, name, category, purchaseDate, expireDate, status: '有庫存', note });
-    renderInventory();
-    toggleAddForm();
-    document.getElementById('newName').value = '';
-    document.getElementById('newNote').value = '';
-
-    if (apiUrl) {
-      try {
-        await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'add', name, category, purchaseDate, expireDate, status: '有庫存', note })
-        });
-        setTimeout(syncFromGoogleSheet, 800);
-      } catch (err) {
-        showError('寫入試算表失敗：' + err.message);
-      }
-    }
-  }
-
-  async function markAsConsumed(id, name) {
-    inventory = inventory.filter(i => i.id !== id);
-    renderInventory();
-
-    if (apiUrl) {
-      try {
-        await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'updateStatus', id, status: '已消耗' })
-        });
-      } catch (err) {
-        showError(`更新「${name}」狀態失敗：` + err.message);
-      }
-    }
-  }
-
-  function resetDemoData() {
-    inventory = [...DEFAULT_DATA];
-    renderInventory();
-    setConnStatus('離線示範模式', '');
-    showError('');
-  }
-
-  // ========= 透過 GAS 後端安全呼叫 Gemini AI =========
-  async function callBackendAI(mode, preference) {
-    if (!apiUrl) {
-      throw new Error('尚未設定 Google Apps Script /exec 網址。請先在上方貼上網址並部署最新版 Apps Script。');
-    }
-    const res = await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: mode, // 'aiRecipes' 或 'aiWeekly'
-        servings,
-        preference: preference || '',
-        inventory: inventory.map(i => ({
-          name: i.name,
-          category: i.category,
-          expireDate: i.expireDate,
-          daysLeft: getDaysLeft(i.expireDate)
-        }))
-      })
-    });
-    const text = await res.text();
-    let json;
+    if (!name || !expireDate) return alert('請輸入名稱與保存期限');
     try {
-      json = JSON.parse(text);
-    } catch (e) {
-      throw new Error('Apps Script 回傳非 JSON 格式，請確認已部署包含 AI 代理功能的新版本。');
-    }
-    if (json.status !== 'success') throw new Error(json.message || 'AI 產生失敗');
-    return json.data;
+      await apiPost({
+        action: 'add', name,
+        category: document.getElementById('newCat').value,
+        purchaseDate: document.getElementById('newPurchase').value,
+        expireDate, status: '有庫存',
+        note: document.getElementById('newNote').value.trim()
+      });
+      document.getElementById('newName').value = '';
+      document.getElementById('newNote').value = '';
+      document.getElementById('addFormCard').classList.add('hidden');
+      syncAll();
+    } catch (e) { showError(e.message); }
   }
 
-  async function generateRecipesAI() {
-    const status = document.getElementById('recipeStatus');
-    const pref = document.getElementById('prefInput').value.trim();
-    status.textContent = '正在透過 Google Apps Script 安全呼叫 Gemini AI 產生食譜…';
-    status.classList.remove('hidden');
-    showError('');
+  async function markConsumed(id) {
     try {
-      const recipes = await callBackendAI('aiRecipes', pref);
-      renderRecipes(recipes);
-    } catch (err) {
-      showError('AI 食譜連線失敗：' + err.message);
-    } finally {
-      status.classList.add('hidden');
+      await apiPost({ action: 'updateStatus', id, status: '已消耗' });
+      syncAll();
+    } catch (e) { showError(e.message); }
+  }
+
+  function renderRecipes() {
+    const g = document.getElementById('recipeGrid');
+    if (!recipes.length) {
+      g.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">食譜庫目前是空的，請點擊「AI 生成並存入食譜庫」或「手動新增食譜」。</div>';
+      return;
     }
-  }
-
-  function generateRecipesOffline() {
-    const urgent = [...inventory].sort((a, b) => getDaysLeft(a.expireDate) - getDaysLeft(b.expireDate));
-    const names = urgent.map(i => i.name);
-    const has = n => names.some(x => x.includes(n));
-
-    const recipes = [
-      {
-        title: has('豬肉') && has('鴻禧菇') ? '蒜炒豬肉鴻禧菇' : '綜合時蔬炒肉片',
-        ingredients: [`主食材（${servings * 150}g）`, `菇類 / 蔬菜（${servings * 100}g）`, '蒜頭 2 瓣、醬油 1 大匙、米酒 1 小匙'],
-        steps: ['食材洗淨切適口大小，蒜頭切片爆香。', '先下肉片炒至變色，再加入鴻禧菇拌炒。', '淋上醬油與米酒大火收汁即可起鍋。']
-      },
-      {
-        title: has('茼蒿') ? '清燙蒜香茼蒿 / 蛋花湯' : '快炒鮮蔬',
-        ingredients: [`葉菜類（${servings * 100}g）`, '雞蛋 1 顆（選用）、香油少許、鹽巴適量'],
-        steps: ['滾水加少許鹽與油，放入葉菜汆燙 40 秒。', '撈起淋上少許香油或蒜蓉醬油即可上桌。']
-      },
-      {
-        title: has('雞蛋') ? '日式滑蛋菇菇丼' : '薑絲清蒸鮮魚',
-        ingredients: has('雞蛋')
-          ? [`雞蛋 ${servings * 2} 顆`, `鴻禧菇 / 豬肉適量`, '醬油 2 大匙、味霖 1 大匙、水 100ml']
-          : [`冷凍鱸魚（退冰）${servings} 份`, '薑絲、蔥段、米酒 1 大匙、蒸魚醬油'],
-        steps: has('雞蛋')
-          ? ['醬汁煮滾後放入菇類與肉片煮熟。', '淋入打散的蛋液，蓋鍋關火悶 30 秒。', '滑嫩狀態直接鋪在白飯上。']
-          : ['鱸魚解凍抹鹽與米酒，鋪上薑絲。', '水滾後大火蒸 8–10 分鐘，淋醬油與熱油。']
-      }
-    ];
-    renderRecipes(recipes);
-  }
-
-  function renderRecipes(list) {
-    const grid = document.getElementById('recipeGrid');
-    grid.innerHTML = (list || []).map(r => `
+    g.innerHTML = recipes.map(r => `
       <div class="recipe-card">
-        <h3>${escapeHtml(r.title)}</h3>
-        <div>
-          <strong style="font-size:0.85rem;">使用食材與份量：</strong>
-          <ul>${(r.ingredients || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+          <h3>${esc(r.title)}</h3>
+          <span class="badge cat">${esc(r.source || '自訂')}</span>
         </div>
-        <div>
-          <strong style="font-size:0.85rem;">料理步驟：</strong>
-          <ol>${(r.steps || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol>
+        <ul>${(r.ingredients || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        ${(r.shoppingList && r.shoppingList.length) ? `<div class="shop-box"><strong>需採購：</strong>${esc(r.shoppingList.join('、'))}</div>` : ''}
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:auto;">
+          <button class="btn-primary btn-sm" onclick="openRecipeModal('${esc(r.id)}')">編輯 / AI 調整</button>
+          <button class="btn-danger btn-sm" onclick="deleteRecipe('${esc(r.id)}')">刪除</button>
         </div>
       </div>
     `).join('');
   }
 
-  async function generateWeeklyAI() {
-    const status = document.getElementById('weeklyStatus');
-    const pref = document.getElementById('weeklyPrefInput').value.trim();
-    status.textContent = '正在透過 Google Apps Script 安全呼叫 Gemini AI 排定本週菜單…';
-    status.classList.remove('hidden');
+  async function generateRecipesAI() {
+    const st = document.getElementById('recipeStatus');
+    st.textContent = 'AI 生成食譜並寫入「食譜庫」工作表中…';
+    st.classList.remove('hidden');
     showError('');
     try {
-      const plan = await callBackendAI('aiWeekly', pref);
-      renderWeekly(plan);
-    } catch (err) {
-      showError('AI 本週菜單連線失敗：' + err.message);
-    } finally {
-      status.classList.add('hidden');
-    }
+      await apiPost({ action: 'aiRecipes', servings, preference: document.getElementById('prefInput').value.trim() });
+      await syncAll();
+    } catch (e) { showError('AI 生成失敗：' + e.message); }
+    finally { st.classList.add('hidden'); }
   }
 
-  function generateWeeklyOffline() {
-    const plan = [
-      { date: '12/28 (一)', meal: '蒜炒豬肉鴻禧菇 + 清燙茼蒿', used: '豬肉(1/2)、鴻禧菇(1/2)、茼蒿(1/2)', note: '優先消耗 12/31 到期的即期品' },
-      { date: '12/29 (二)', meal: '日式鴻禧菇豬肉滑蛋丼', used: '鴻禧菇(1/2)、豬肉(1/4)、雞蛋(2顆)', note: '醬油＋味霖煮滾淋蛋液，15 分鐘上桌' },
-      { date: '12/30 (三)', meal: '茼蒿蛋花豬肉湯麵', used: '茼蒿(1/2)、豬肉(1/4)、雞蛋(1顆)', note: '今日清空所有 12/31 到期食材' },
-      { date: '12/31 (四)', meal: '跨年夜外食 / 聚餐', used: '—', note: '即期食材已於前三天清空，冰箱無壓力' },
-      { date: '01/01 (五)', meal: '薑絲清蒸鱸魚 + 荷包蛋', used: '冷凍鱸魚(1份)、雞蛋(1–2顆)', note: '前一晚先把冷凍鱸魚移至冷藏退冰' },
-      { date: '01/02 (六)', meal: '醬燒煎蛋豆腐 / 番茄炒蛋', used: '雞蛋(剩餘顆數)', note: '可順便補買下週葉菜類' },
-      { date: '01/03 (日)', meal: '補貨日 / 自由料理', used: '—', note: '採買後更新試算表，開始下一輪循環' }
-    ];
-    renderWeekly(plan);
+  async function deleteRecipe(id) {
+    if (!confirm('確定要刪除這道食譜嗎？')) return;
+    try { await apiPost({ action: 'deleteRecipe', id }); syncAll(); }
+    catch (e) { showError(e.message); }
   }
 
-  function renderWeekly(list) {
-    const tbody = document.getElementById('weeklyTableBody');
-    tbody.innerHTML = (list || []).map(row => `
-      <tr>
-        <td><strong>${escapeHtml(row.date)}</strong></td>
-        <td>${escapeHtml(row.meal)}</td>
-        <td>${escapeHtml(row.used)}</td>
-        <td>${escapeHtml(row.note || '')}</td>
-      </tr>
-    `).join('');
+  function renderWeekly() {
+    const tb = document.getElementById('weeklyTableBody');
+    tb.innerHTML = WEEK_DATES.map(date => {
+      const hit = weekly.find(w => w.date === date) || {};
+      return `<tr class="week-row" onclick="openWeeklyModal('${esc(date)}')">
+        <td><strong>${esc(date)}</strong></td>
+        <td>${hit.title ? esc(hit.title) : '<span class="helper">（點擊安排菜色）</span>'}</td>
+        <td class="helper">${esc(hit.note || '')}</td>
+        <td><button class="btn-secondary btn-sm">編輯</button></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function openRecipeModal(id) {
+    document.getElementById('editWeeklyDate').value = '';
+    document.getElementById('pickFromLibraryWrap').classList.add('hidden');
+    const r = recipes.find(x => x.id === id) || { id: '', title: '', ingredients: [], steps: [], shoppingList: [] };
+    document.getElementById('modalTitle').textContent = id ? '編輯食譜 / AI 協助調整' : '新增食譜';
+    document.getElementById('editRecipeId').value = r.id;
+    document.getElementById('editTitle').value = r.title;
+    document.getElementById('editIng').value = (r.ingredients || []).join('\n');
+    document.getElementById('editSteps').value = (r.steps || []).join('\n');
+    document.getElementById('editShop').value = (r.shoppingList || []).join('\n');
+    document.getElementById('editAdjustNote').value = '';
+    document.getElementById('recipeModal').classList.add('open');
+  }
+
+  function openWeeklyModal(date) {
+    document.getElementById('editWeeklyDate').value = date;
+    const w = weekly.find(x => x.date === date) || {};
+    const r = recipes.find(x => x.id === w.recipeId) || { id: '', title: w.title || '', ingredients: [], steps: [], shoppingList: [] };
+    document.getElementById('modalTitle').textContent = `編輯 ${date} 菜單與食譜`;
+    const wrap = document.getElementById('pickFromLibraryWrap');
+    wrap.classList.remove('hidden');
+    const sel = document.getElementById('pickRecipeSelect');
+    sel.innerHTML = '<option value="">— 從食譜庫快速帶入 —</option>' + recipes.map(x => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('');
+
+    document.getElementById('editRecipeId').value = r.id;
+    document.getElementById('editTitle').value = r.title;
+    document.getElementById('editIng').value = (r.ingredients || []).join('\n');
+    document.getElementById('editSteps').value = (r.steps || []).join('\n');
+    document.getElementById('editShop').value = (r.shoppingList || []).join('\n');
+    document.getElementById('editAdjustNote').value = '';
+    document.getElementById('recipeModal').classList.add('open');
+  }
+
+  function applyPickedRecipe() {
+    const id = document.getElementById('pickRecipeSelect').value;
+    const r = recipes.find(x => x.id === id);
+    if (!r) return;
+    document.getElementById('editRecipeId').value = r.id;
+    document.getElementById('editTitle').value = r.title;
+    document.getElementById('editIng').value = (r.ingredients || []).join('\n');
+    document.getElementById('editSteps').value = (r.steps || []).join('\n');
+    document.getElementById('editShop').value = (r.shoppingList || []).join('\n');
+  }
+
+  function closeModal() { document.getElementById('recipeModal').classList.remove('open'); }
+
+  async function aiAdjustCurrentRecipe() {
+    const ld = document.getElementById('modalLoading');
+    ld.classList.remove('hidden');
+    try {
+      const res = await apiPost({
+        action: 'aiAdjustRecipe',
+        title: document.getElementById('editTitle').value.trim(),
+        ingredients: document.getElementById('editIng').value.split('\n').filter(Boolean),
+        steps: document.getElementById('editSteps').value.split('\n').filter(Boolean),
+        adjustNote: document.getElementById('editAdjustNote').value.trim()
+      });
+      const d = res.data || {};
+      if (d.title) document.getElementById('editTitle').value = d.title;
+      if (d.ingredients) document.getElementById('editIng').value = d.ingredients.join('\n');
+      if (d.steps) document.getElementById('editSteps').value = d.steps.join('\n');
+      if (d.shoppingList) document.getElementById('editShop').value = d.shoppingList.join('\n');
+    } catch (e) { showError('AI 調整失敗：' + e.message); }
+    finally { ld.classList.add('hidden'); }
+  }
+
+  async function saveModalData() {
+    const title = document.getElementById('editTitle').value.trim();
+    if (!title) return alert('請輸入菜名');
+    const wkDate = document.getElementById('editWeeklyDate').value;
+    const ing = document.getElementById('editIng').value.split('\n').filter(Boolean);
+    const steps = document.getElementById('editSteps').value.split('\n').filter(Boolean);
+    const shop = document.getElementById('editShop').value.split('\n').filter(Boolean);
+    try {
+      const saved = await apiPost({
+        action: 'saveRecipe',
+        id: document.getElementById('editRecipeId').value || undefined,
+        title, ingredients: ing, steps, shoppingList: shop,
+        source: wkDate ? '菜單編輯' : '手動編輯'
+      });
+      if (wkDate) {
+        await apiPost({
+          action: 'saveWeeklyItem',
+          date: wkDate,
+          recipeId: saved.id,
+          title,
+          note: shop.length ? '需採購：' + shop.join('、') : '庫存充足'
+        });
+      }
+      closeModal();
+      syncAll();
+    } catch (e) { showError('儲存失敗：' + e.message); }
+  }
+
+  async function parseIGRecipe() {
+    const igUrl = document.getElementById('igUrlInput').value.trim();
+    const rawText = document.getElementById('igTextInput').value.trim();
+    if (!igUrl && !rawText) return alert('請輸入 IG 連結或貼文文案');
+    const st = document.getElementById('igStatus');
+    st.textContent = 'AI 分析 IG 食譜並比對冰箱庫存中…';
+    st.classList.remove('hidden');
+    showError('');
+    try {
+      const res = await apiPost({ action: 'aiParseIG', igUrl, rawText });
+      lastIGRecipe = res.data || {};
+      document.getElementById('igResTitle').textContent = lastIGRecipe.title || 'IG 解析食譜';
+      document.getElementById('igResIng').innerHTML = (lastIGRecipe.ingredients || []).map(x => `<li>${esc(x)}</li>`).join('');
+      document.getElementById('igResSteps').innerHTML = (lastIGRecipe.steps || []).map(x => `<li>${esc(x)}</li>`).join('');
+      document.getElementById('igResShop').textContent = (lastIGRecipe.shoppingList || []).length
+        ? lastIGRecipe.shoppingList.join('、') : '目前冰箱庫存已足夠，不需額外採購！';
+      document.getElementById('igResultCard').classList.remove('hidden');
+    } catch (e) { showError('IG 解析失敗：' + e.message); }
+    finally { st.classList.add('hidden'); }
+  }
+
+  async function saveIGToWeekly() {
+    if (!lastIGRecipe) return;
+    const targetDate = document.getElementById('igTargetDate').value;
+    try {
+      const saved = await apiPost({
+        action: 'saveRecipe',
+        title: lastIGRecipe.title || 'IG 食譜',
+        ingredients: lastIGRecipe.ingredients || [],
+        steps: lastIGRecipe.steps || [],
+        shoppingList: lastIGRecipe.shoppingList || [],
+        source: 'IG匯入'
+      });
+      await apiPost({
+        action: 'saveWeeklyItem',
+        date: targetDate,
+        recipeId: saved.id,
+        title: lastIGRecipe.title || 'IG 食譜',
+        note: (lastIGRecipe.shoppingList || []).length ? '需採購：' + lastIGRecipe.shoppingList.join('、') : '庫存充足'
+      });
+      alert(`已存入食譜庫，並加入 ${targetDate} 的菜單！`);
+      syncAll();
+    } catch (e) { showError('加入菜單失敗：' + e.message); }
   }
 </script>
 </body>
