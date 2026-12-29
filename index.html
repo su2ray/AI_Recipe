@@ -170,11 +170,35 @@
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: middle; }
+    th, td { border-bottom: 1px solid var(--border); padding: 12px 8px; text-align: left; vertical-align: top; }
     th { background: var(--surface-2); font-weight: 700; }
     .table-wrap { overflow-x: auto; }
-    .week-row { cursor: pointer; transition: background 0.12s; }
-    .week-row:hover { background: #f2f7f4; }
+
+    .dish-list { display: flex; flex-direction: column; gap: 6px; }
+    .dish-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .dish-chip:hover { background: #e3ece7; }
+    .dish-chip-info { flex: 1; min-width: 0; }
+    .dish-chip-title { font-weight: 700; color: var(--primary); font-size: 0.88rem; }
+    .dish-chip-note { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dish-del-btn {
+      background: transparent;
+      color: var(--red);
+      padding: 2px 6px;
+      font-size: 0.9rem;
+      border-radius: 6px;
+    }
+    .dish-del-btn:hover { background: var(--red-bg); }
 
     .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
     .form-row > input[type="text"], .form-row > input[type="url"] { flex: 1 1 220px; }
@@ -205,26 +229,24 @@
   <div class="header-inner">
     <div>
       <h1>智慧冰箱食譜管家</h1>
-      <p>庫存追蹤 × 食譜庫 × 可編輯一週菜單 × IG 食譜解析採買</p>
+      <p>庫存追蹤 × 食譜庫 × 多道菜一週菜單 × IG 食譜解析採買</p>
     </div>
     <button class="btn-secondary" onclick="document.getElementById('addFormCard').classList.toggle('hidden')">＋ 新增食材</button>
   </div>
 </header>
 
 <div class="container">
-  <!-- 精簡狀態列（已預設網址，只留重新同步按鈕） -->
   <div class="card">
     <div class="api-bar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <button class="btn-secondary" onclick="syncAll()">重新同步</button>
         <span id="connStatus" class="status-pill">連線準備中…</span>
       </div>
-      <span class="helper">已內建 Google 試算表同步（庫存 / 食譜庫 / 一週菜單）</span>
+      <span class="helper">已內建 Google 試算表同步（食材 / 食譜庫 / 一週菜單）</span>
     </div>
     <div id="globalError" class="error-box"></div>
   </div>
 
-  <!-- 新增食材表單 -->
   <div id="addFormCard" class="card hidden">
     <h3 style="margin-bottom:8px;font-size:1rem;">新增食材到冰箱</h3>
     <div class="form-row">
@@ -237,15 +259,13 @@
     </div>
   </div>
 
-  <!-- 四大分頁 -->
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('inventoryTab', this)">1. 冰箱庫存</button>
     <button class="tab-btn" onclick="switchTab('recipeTab', this)">2. 食譜庫與 AI 生成</button>
-    <button class="tab-btn" onclick="switchTab('weeklyTab', this)">3. 一週菜單（可編輯）</button>
+    <button class="tab-btn" onclick="switchTab('weeklyTab', this)">3. 一週菜單（一日多菜）</button>
     <button class="tab-btn" onclick="switchTab('igTab', this)">4. IG 食譜解析</button>
   </div>
 
-  <!-- 分頁 1：庫存 -->
   <section id="inventoryTab" class="tab-panel active">
     <div class="stats-grid">
       <div class="stat-box"><span class="stat-label">在庫總項數</span><span id="statTotal" class="stat-value">0</span></div>
@@ -263,7 +283,6 @@
     <div id="inventoryGrid" class="inventory-grid"></div>
   </section>
 
-  <!-- 分頁 2：食譜庫與 AI 生成 -->
   <section id="recipeTab" class="tab-panel">
     <div class="card">
       <div class="form-row">
@@ -277,18 +296,16 @@
     <div id="recipeGrid" class="recipe-grid"></div>
   </section>
 
-  <!-- 分頁 3：一週菜單 -->
   <section id="weeklyTab" class="tab-panel">
     <div class="card">
-      <div class="helper" style="margin-bottom:10px;">點擊任意一天即可開啟編輯視窗，可直接從「食譜庫」挑選套用，或自由編輯當天菜色與查看完整步驟／採買建議。</div>
+      <div class="helper" style="margin-bottom:10px;">每一天都可自由安排多道菜！點擊任意菜色卡片即可編輯或用 AI 調整，點擊右側「＋ 加一道菜」即可為當天新增料理。</div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width:120px;">日期</th>
-              <th style="width:240px;">菜名</th>
-              <th>備註 / 採買提醒</th>
-              <th style="width:90px;">操作</th>
+              <th style="width:115px;">日期</th>
+              <th>當日菜單（可多道）</th>
+              <th style="width:120px;">操作</th>
             </tr>
           </thead>
           <tbody id="weeklyTableBody"></tbody>
@@ -297,7 +314,6 @@
     </div>
   </section>
 
-  <!-- 分頁 4：IG 食譜解析 -->
   <section id="igTab" class="tab-panel">
     <div class="card">
       <h3 style="margin-bottom:8px;">分析 Instagram 食譜連結</h3>
@@ -306,7 +322,7 @@
         <input id="igUrlInput" type="url" style="width:100%;" placeholder="https://www.instagram.com/reel/..." />
       </div>
       <div class="field">
-        <label>貼文文案 / 食材補充（選填，因 IG 常阻擋自動抓取內文，貼上文案會更準確）</label>
+        <label>貼文文案 / 食材補充（選填，貼上文案會更準確）</label>
         <textarea id="igTextInput" placeholder="直接複製 IG 貼文的文字內容貼在這裡..."></textarea>
       </div>
       <div class="form-row">
@@ -332,12 +348,12 @@
   </section>
 </div>
 
-<!-- 食譜編輯 / AI 調整 Modal -->
 <div id="recipeModal" class="modal-backdrop">
   <div class="modal">
     <h3 id="modalTitle" style="margin-bottom:12px;color:var(--primary);">編輯食譜</h3>
     <input type="hidden" id="editRecipeId" />
     <input type="hidden" id="editWeeklyDate" />
+    <input type="hidden" id="editWeeklyRowId" />
     <div id="pickFromLibraryWrap" class="field hidden">
       <label>從食譜庫快速帶入</label>
       <select id="pickRecipeSelect" style="width:100%;" onchange="applyPickedRecipe()">
@@ -549,21 +565,43 @@
     catch (e) { showError(e.message); }
   }
 
+  // 一天多道菜渲染
   function renderWeekly() {
     const tb = document.getElementById('weeklyTableBody');
     tb.innerHTML = WEEK_DATES.map(date => {
-      const hit = weekly.find(w => w.date === date) || {};
-      return `<tr class="week-row" onclick="openWeeklyModal('${esc(date)}')">
+      const items = weekly.filter(w => w.date === date);
+      const chipsHtml = items.length
+        ? `<div class="dish-list">${items.map(w => `
+            <div class="dish-chip" onclick="openWeeklyModal('${esc(date)}', ${w.rowId || 0})">
+              <div class="dish-chip-info">
+                <div class="dish-chip-title">${esc(w.title || '未命名菜色')}</div>
+                ${w.note ? `<div class="dish-chip-note">${esc(w.note)}</div>` : ''}
+              </div>
+              <button class="dish-del-btn" title="移除此菜" onclick="event.stopPropagation(); deleteWeeklyItem(${w.rowId || 0}, '${esc(w.title)}')">✕</button>
+            </div>
+          `).join('')}</div>`
+        : `<span class="helper">尚未安排菜色</span>`;
+
+      return `<tr>
         <td><strong>${esc(date)}</strong></td>
-        <td>${hit.title ? esc(hit.title) : '<span class="helper">（點擊安排菜色）</span>'}</td>
-        <td class="helper">${esc(hit.note || '')}</td>
-        <td><button class="btn-secondary btn-sm">編輯</button></td>
+        <td>${chipsHtml}</td>
+        <td><button class="btn-secondary btn-sm" onclick="openWeeklyModal('${esc(date)}', 0)">＋ 加一道菜</button></td>
       </tr>`;
     }).join('');
   }
 
+  async function deleteWeeklyItem(rowId, title) {
+    if (!rowId) return;
+    if (!confirm(`確定要從菜單移除「${title}」嗎？（不會刪除食譜庫內的食譜）`)) return;
+    try {
+      await apiPost({ action: 'deleteWeeklyItem', rowId });
+      syncAll();
+    } catch (e) { showError('移除失敗：' + e.message); }
+  }
+
   function openRecipeModal(id) {
     document.getElementById('editWeeklyDate').value = '';
+    document.getElementById('editWeeklyRowId').value = '';
     document.getElementById('pickFromLibraryWrap').classList.add('hidden');
     const r = recipes.find(x => x.id === id) || { id: '', title: '', ingredients: [], steps: [], shoppingList: [] };
     document.getElementById('modalTitle').textContent = id ? '編輯食譜 / AI 協助調整' : '新增食譜';
@@ -576,11 +614,13 @@
     document.getElementById('recipeModal').classList.add('open');
   }
 
-  function openWeeklyModal(date) {
+  function openWeeklyModal(date, rowId) {
     document.getElementById('editWeeklyDate').value = date;
-    const w = weekly.find(x => x.date === date) || {};
-    const r = recipes.find(x => x.id === w.recipeId) || { id: '', title: w.title || '', ingredients: [], steps: [], shoppingList: [] };
-    document.getElementById('modalTitle').textContent = `編輯 ${date} 菜單與食譜`;
+    document.getElementById('editWeeklyRowId').value = rowId || '';
+    const w = rowId ? (weekly.find(x => x.rowId === rowId) || {}) : {};
+    const r = w.recipeId ? (recipes.find(x => x.id === w.recipeId) || { id: '', title: w.title || '', ingredients: [], steps: [], shoppingList: [] })
+                         : { id: '', title: w.title || '', ingredients: [], steps: [], shoppingList: [] };
+    document.getElementById('modalTitle').textContent = rowId ? `編輯 ${date} 菜色` : `為 ${date} 新增一道菜`;
     const wrap = document.getElementById('pickFromLibraryWrap');
     wrap.classList.remove('hidden');
     const sel = document.getElementById('pickRecipeSelect');
@@ -632,6 +672,7 @@
     const title = document.getElementById('editTitle').value.trim();
     if (!title) return alert('請輸入菜名');
     const wkDate = document.getElementById('editWeeklyDate').value;
+    const wkRowId = document.getElementById('editWeeklyRowId').value;
     const ing = document.getElementById('editIng').value.split('\n').filter(Boolean);
     const steps = document.getElementById('editSteps').value.split('\n').filter(Boolean);
     const shop = document.getElementById('editShop').value.split('\n').filter(Boolean);
@@ -643,13 +684,12 @@
         source: wkDate ? '菜單編輯' : '手動編輯'
       });
       if (wkDate) {
-        await apiPost({
-          action: 'saveWeeklyItem',
-          date: wkDate,
-          recipeId: saved.id,
-          title,
-          note: shop.length ? '需採購：' + shop.join('、') : '庫存充足'
-        });
+        const note = shop.length ? '需採購：' + shop.join('、') : '庫存充足';
+        if (wkRowId) {
+          await apiPost({ action: 'updateWeeklyItem', rowId: Number(wkRowId), date: wkDate, recipeId: saved.id, title, note });
+        } else {
+          await apiPost({ action: 'addWeeklyItem', date: wkDate, recipeId: saved.id, title, note });
+        }
       }
       closeModal();
       syncAll();
@@ -690,7 +730,7 @@
         source: 'IG匯入'
       });
       await apiPost({
-        action: 'saveWeeklyItem',
+        action: 'addWeeklyItem',
         date: targetDate,
         recipeId: saved.id,
         title: lastIGRecipe.title || 'IG 食譜',
